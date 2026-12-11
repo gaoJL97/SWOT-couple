@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#8b5cf6" />
+<link rel="icon" href="data:," />
+<title>我们之间 · 婚恋核心观 SWOT 测评</title>
+<style>
+  :root{
+    --bg:#f7f6fb; --card:#fff; --text:#241f35; --muted:#756f88;
+    --line:#e9e5f2; --purple:#7c3aed; --purple-2:#a78bfa; --mint:#10b981;
+    --rose:#fb7185; --amber:#f59e0b; --blue:#3b82f6; --shadow:0 12px 34px rgba(64,43,110,.10);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 500px at 10% -10%,#eee9ff 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  button,input,select,textarea{font:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:720px;margin:0 auto;padding:22px 16px calc(40px + env(safe-area-inset-bottom))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+  .hidden{display:none!important}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+  .brand .dot{width:30px;height:30px;border-radius:11px;background:linear-gradient(135deg,var(--purple),var(--purple-2));box-shadow:0 6px 16px rgba(124,58,237,.3)}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:13px;color:var(--muted)}
+  h1{font-size:28px;line-height:1.3;margin:14px 0 8px}
+  h2{font-size:20px;margin:0 0 6px}
+  h3{font-size:16px;margin:18px 0 8px}
+  p{margin:8px 0}
+  .sub{color:var(--muted);font-size:14px}
+  .hero{background:linear-gradient(145deg,#fff 20%,#f3efff 100%)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+  .stat b{display:block;font-size:19px;color:var(--purple)}
+  .stat span{font-size:12px;color:var(--muted)}
+  .btn{border:0;border-radius:14px;padding:13px 16px;background:var(--purple);color:#fff;font-weight:700;width:100%;transition:.18s;box-shadow:0 8px 18px rgba(124,58,237,.22)}
+  .btn:active{transform:scale(.98)}
+  .btn.secondary{background:#fff;color:var(--purple);border:1px solid #ddd0ff;box-shadow:none}
+  .btn.ghost{background:#f4f1fb;color:var(--text);box-shadow:none}
+  .btn.small{padding:10px 12px;font-size:13px;width:auto}
+  .btn.danger{background:#fff1f2;color:#be123c;box-shadow:none;border:1px solid #fecdd3}
+  .row{display:flex;gap:10px;align-items:center}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .field{margin:12px 0}
+  label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+  input[type=text],textarea,select{width:100%;border:1px solid var(--line);background:#fff;border-radius:13px;padding:12px 13px;outline:none;color:var(--text)}
+  input[type=text]:focus,textarea:focus,select:focus{border-color:var(--purple-2);box-shadow:0 0 0 3px rgba(167,139,250,.16)}
+  textarea{min-height:88px;resize:vertical}
+  .progress{height:7px;background:#ece8f5;border-radius:99px;overflow:hidden;margin:14px 0}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--purple-2));width:0;transition:width .25s}
+  .chip{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#f1edff;color:var(--purple)}
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:13px;color:var(--muted);font-weight:700}
+  .tab.on{background:var(--purple);border-color:var(--purple);color:#fff}
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+  .qtitle{font-size:17px;font-weight:800;line-height:1.5}
+  .note{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:13px;padding:10px 12px;font-size:13px;margin:10px 0}
+  .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:14px 0 6px}
+  .scale button{border:1px solid var(--line);background:#fff;border-radius:13px;padding:12px 2px;font-weight:800;color:var(--muted)}
+  .scale button.on{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 8px 18px rgba(124,58,237,.25)}
+  .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+  .single{display:grid;gap:8px;margin:12px 0}
+  .opt{text-align:left;border:1px solid var(--line);background:#fff;border-radius:13px;padding:12px 13px;color:var(--text)}
+  .opt.on{border-color:var(--purple);background:#f6f1ff;box-shadow:0 0 0 2px rgba(124,58,237,.12);font-weight:700}
+  .qnav{display:flex;gap:10px;margin-top:16px}
+  .qnav .btn{flex:1}
+  .persona{display:flex;align-items:center;gap:12px;background:#f8f5ff;border:1px solid #e7dfff;border-radius:16px;padding:12px;margin:12px 0}
+  .avatar{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,var(--purple),var(--purple-2))}
+  .avatar.b{background:linear-gradient(135deg,#0ea5e9,#34d399)}
+  .smalltxt{font-size:12px;color:var(--muted)}
+  .status{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .status:last-child{border-bottom:0}
+  .done{color:var(--mint);font-weight:800}
+  .wait{color:var(--amber);font-weight:800}
+  .swot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .swot div{border-radius:15px;padding:12px;border:1px solid var(--line)}
+  .swot .s{background:#ecfdf5;border-color:#a7f3d0}.swot .w{background:#fff1f2;border-color:#fecdd3}
+  .swot .o{background:#eff6ff;border-color:#bfdbfe}.swot .t{background:#fffbeb;border-color:#fde68a}
+  .swot b{display:block;margin-bottom:5px}
+  .heat{display:grid;grid-template-columns:64px repeat(3,1fr);gap:5px;font-size:11px;text-align:center;margin:10px 0}
+  .heat .h{font-weight:800;color:var(--muted);font-size:11px}
+  .heat .lbl{text-align:left;color:var(--muted);font-size:11px;display:flex;align-items:center}
+  .cell{padding:6px 2px;border-radius:8px;font-weight:800}
+  .topic{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+  .topic h4{margin:0 0 8px;font-size:15px}
+  .compare{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0;background:#fff}
+  .compare .q{font-size:14px;font-weight:700;margin-bottom:8px}
+  .compare .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .val{background:#f8f5ff;border-radius:10px;padding:9px;font-size:13px}
+  .val.b{background:#f0fdf9}
+  .gap{margin-top:7px;font-size:12px;color:var(--muted)}
+  .gap.high{color:#be123c;font-weight:800}
+  .discuss{border:1px solid #ddd0ff;background:#faf8ff;border-radius:14px;padding:12px;margin:10px 0}
+  .disc textarea{background:#fff}
+  .notice{font-size:12px;color:var(--muted);margin-top:14px}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(36,31,53,.94);color:#fff;border-radius:999px;padding:10px 16px;font-size:13px;z-index:9;opacity:0;pointer-events:none;transition:.25s}
+  .toast.on{opacity:1;bottom:38px}
+  @media print{body{background:#fff}.top,.qnav,.no-print,.toast{display:none!important}.wrap{max-width:none;padding:0}.card{box-shadow:none;border:0;padding:0}.topic{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="toast" class="toast">已复制</div>
+
+  <section id="home" class="card hero">
+    <div class="top">
+      <div class="brand"><span class="dot"></span>我们之间</div>
+      <span class="pill">婚恋核心观 SWOT</span>
+    </div>
+    <h1>把“能不能走到最后”，<br/>变成可以聊清楚的问题。</h1>
+    <p class="sub">围绕婚姻观、价值观、育儿观等 12 个核心议题、52 道题，两个人分别作答，通过链接交换答案后自动生成差异对照与 SWOT 讨论提纲。适合认真交往、准备订婚或婚前沟通的情侣。</p>
+    <div class="stats">
+      <div class="stat"><b>12</b><span>核心议题</span></div>
+      <div class="stat"><b>52</b><span>题目总数</span></div>
+      <div class="stat"><b>25<span style="font-size:12px">分钟</span></b><span>预计用时</span></div>
+      <div class="stat"><b>2</b><span>人协作</span></div>
+      <div class="stat"><b>∞</b><span>讨论次数</span></div>
+    </div>
+    <button class="btn" id="howBtn">开始测评 · 了解用法</button>
+    <p class="notice">说明：本工具是沟通辅助工具，不提供心理诊断或关系结论；答案默认只保存在当前手机浏览器。跨手机汇总需要复制“答案链接”给对方，页面本身不上传答案。</p>
+  </section>
+
+  <section id="setup" class="card hidden">
+    <div class="top"><div class="brand"><span class="dot"></span>建立测评</div><span class="pill" id="stepPill">1 / 3</span></div>
+    <div id="setupStep1">
+      <h2>第一步：选择测评模式</h2>
+      <p class="sub">一方创建后复制“邀请链接”给对方；对方打开即可在自己的手机上作答，再通过“答案链接”汇总成同一份报告。</p>
+      <div class="single" id="modeList">
+        <button class="opt on" data-mode="dual">双人协作：各答各的，自动生成对照报告<span class="smalltxt" style="display:block">推荐；支持两台手机分别作答后合并</span></button>
+        <button class="opt" data-mode="solo">单人自检：只填自己的答案，先理清想法</button>
+      </div>
+      <button class="btn" id="setupNext1">下一步</button>
+    </div>
+    <div id="setupStep2" class="hidden">
+      <h2>第二步：输入两人的称呼</h2>
+      <div class="field"><label>你的称呼</label><input id="nameA" type="text" maxlength="12" placeholder="例如：小林" /></div>
+      <div class="field" id="nameBWrap"><label>对方的称呼</label><input id="nameB" type="text" maxlength="12" placeholder="例如：阿哲" /></div>
+      <div class="field"><label>关系阶段（可选）</label>
+        <select id="stage"><option>恋爱中</option><option>认真交往 / 见家长</option><option>订婚 / 筹备婚礼</option><option>已婚复盘</option></select>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="setupBack2">上一步</button>
+        <button class="btn" id="setupNext2">下一步</button>
+      </div>
+    </div>
+    <div id="setupStep3" class="hidden">
+      <h2>第三步：保存这份测评</h2>
+      <p class="sub">给这份测评起个名字，方便以后在手机上找回。</p>
+      <div class="field"><label>测评名称</label><input id="titleInput" type="text" maxlength="30" placeholder="例如：我们的第一次核心观测评" /></div>
+      <button class="btn" id="createBtn">创建测评空间</button>
+    </div>
+  </section>
+
+  <section id="lobby" class="card hidden">
+    <div class="top"><div class="brand"><span class="dot"></span><span id="lobbyTitle">测评空间</span></div><span class="pill" id="lobbyStage">恋爱中</span></div>
+    <h2>测评准备就绪</h2>
+    <p class="sub">建议各自找安静时间独立完成，先不要互相看答案；完成后再一起打开报告讨论。</p>
+    <div id="personas"></div>
+    <h3>填写进度</h3>
+    <div id="statusRows"></div>
+    <div class="progress"><i id="lobbyProgress"></i></div>
+    <div class="grid2 no-print" style="margin-top:14px">
+      <button class="btn" id="startSelf">开始答题</button>
+      <button class="btn secondary" id="copyLink">复制邀请链接</button>
+    </div>
+    <div class="grid2 no-print" style="margin-top:10px">
+      <button class="btn secondary small" id="copyAnswer">复制我的答案链接</button>
+      <button class="btn ghost small" id="switchRole">切换作答身份</button>
+    </div>
+    <div class="grid2 no-print" style="margin-top:10px">
+      <button class="btn ghost small" id="openReport">查看报告</button>
+      <button class="btn ghost small" id="resetBtn">重新开始</button>
+    </div>
+    <p class="notice" id="lobbyNotice"></p>
+  </section>
+
+  <section id="quiz" class="card hidden">
+    <div class="top"><div class="brand"><span class="dot"></span><span id="quizWho">作答</span></div><button class="btn ghost small" id="quitQuiz">退出</button></div>
+    <div class="tabs" id="topicTabs"></div>
+    <div class="progress"><i id="quizProgress"></i></div>
+    <div class="qhead"><span class="chip" id="qTopic">议题</span><span class="smalltxt" id="qCount">1 / 52</span></div>
+    <div class="qtitle" id="qText"></div>
+    <div id="qBody"></div>
+    <div class="qnav">
+      <button class="btn ghost" id="prevBtn">上一题</button>
+      <button class="btn" id="nextBtn">下一题</button>
+    </div>
+    <p class="notice">答案会随选随存。完成后回到首页，点“复制我的答案链接”发给对方；答案链接包含你的回答，请只发给伴侣。</p>
+  </section>
+
+  <section id="report" class="card hidden">
+    <div class="top"><div class="brand"><span class="dot"></span>讨论报告</div><span class="pill" id="reportStage">恋爱中</span></div>
+    <h2 id="reportTitle">我们的核心观对照</h2>
+    <p class="sub" id="reportMeta"></p>
+    <div class="swot">
+      <div class="s"><b>优势 S</b><span id="swS"></span></div>
+      <div class="w"><b>劣势 W</b><span id="swW"></span></div>
+      <div class="o"><b>机会 O</b><span id="swO"></span></div>
+      <div class="t"><b>风险 T</b><span id="swT"></span></div>
+    </div>
+    <h3>议题匹配热度</h3>
+    <div class="heat" id="heat"></div>
+    <p class="smalltxt">绿色＝更一致；黄色＝需要讨论；红色＝分歧较大。仅表示答案距离，不代表对错。</p>
+    <div id="topicsReport"></div>
+    <div class="grid2 no-print" style="margin-top:18px">
+      <button class="btn secondary" id="copyReport">复制讨论提纲</button>
+      <button class="btn ghost" id="printBtn">保存为 PDF / 打印</button>
+    </div>
+    <p class="notice">讨论建议：每人 2 分钟说明“为什么”，另一人只复述不反驳；先处理 3 个红色议题，再确认 3 个绿色共同优势。</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var KEY='us_swot_v1';
+  var TOPICS=[
+    {id:'marriage',name:'婚姻观',qs:[
+      {k:'m1',type:'scale',t:'我认为“结婚”是人生中相当重要的一步。',lo:'不重要',hi:'非常重要'},
+      {k:'m2',type:'scale',t:'我愿意为了对方在结婚这件事上做出明显妥协。',lo:'不愿意',hi:'非常愿意'},
+      {k:'m3',type:'single',t:'如果对方暂时不想结婚，我会……',opts:['尊重并等待','沟通一个期限','接受不结婚','很难继续']},
+      {k:'m4',type:'text',t:'我理想中的婚姻，最重要的三个关键词是？'},
+      {k:'m5',type:'text',t:'关于彩礼 / 嫁妆 / 婚礼花费，我能接受的原则是？'}
+    ]},
+    {id:'love',name:'感情表达',qs:[
+      {k:'l1',type:'scale',t:'我需要较多日常陪伴和回应，才会感到被爱。',lo:'不太需要',hi:'非常需要'},
+      {k:'l2',type:'scale',t:'吵架后我通常愿意先主动缓和关系。',lo:'很少',hi:'总是'},
+      {k:'l3',type:'single',t:'你更希望伴侣如何处理冲突？',opts:['当下说清楚','冷静后再谈','文字沟通','第三方帮忙']},
+      {k:'l4',type:'text',t:'我最希望对方理解的一个情感需求是？'}
+    ]},
+    {id:'money',name:'金钱与消费',qs:[
+      {k:'f1',type:'scale',t:'收入应由夫妻共同管理、统一规划。',lo:'各自管理',hi:'共同管理'},
+      {k:'f2',type:'scale',t:'大额支出（如买房、买车）必须由两人共同决定。',lo:'各自决定',hi:'必须共同决定'},
+      {k:'f3',type:'scale',t:'为提升生活品质而适度负债，我可以接受。',lo:'不能接受',hi:'完全接受'},
+      {k:'f4',type:'single',t:'家庭储蓄的首要目标是什么？',opts:['买房 / 建房','子女教育','养老储备','旅行与生活品质']},
+      {k:'f5',type:'text',t:'在花钱这件事上，我最不能忍受的是？'}
+    ]},
+    {id:'career',name:'事业与生活',qs:[
+      {k:'c1',type:'scale',t:'为了家庭，我可以接受阶段性放缓自己的事业。',lo:'不能接受',hi:'完全接受'},
+      {k:'c2',type:'scale',t:'我希望伴侣在事业上很强、很有进取心。',lo:'无所谓',hi:'非常希望'},
+      {k:'c3',type:'single',t:'如果一方获得异地发展机会，你会？',opts:['一起搬迁','支持异地过渡','优先现有城市','看具体情况']},
+      {k:'c4',type:'text',t:'你理想中的工作与生活平衡是什么样？'}
+    ]},
+    {id:'family',name:'双方父母',qs:[
+      {k:'p1',type:'scale',t:'婚后应与父母保持较密切的日常联系。',lo:'保持距离',hi:'非常密切'},
+      {k:'p2',type:'scale',t:'父母深度参与我们的小家庭决定，我可以接受。',lo:'不能接受',hi:'完全可以'},
+      {k:'p3',type:'single',t:'过年回谁家，你更倾向？',opts:['轮流回两家','主要在女方家','主要在男方家','各自回自己家']},
+      {k:'p4',type:'text',t:'当伴侣与父母发生矛盾时，你希望对方怎么做？'}
+    ]},
+    {id:'children',name:'育儿观',qs:[
+      {k:'k1',type:'scale',t:'我期待拥有孩子。',lo:'不期待',hi:'非常期待'},
+      {k:'k2',type:'scale',t:'我愿意在育儿中承担至少一半的责任。',lo:'不愿意',hi:'非常愿意'},
+      {k:'k3',type:'scale',t:'孩子的学习成绩应放在很优先的位置。',lo:'不优先',hi:'最优先'},
+      {k:'k4',type:'single',t:'主要带娃方式你更倾向？',opts:['夫妻亲自带','老人帮忙带','请育儿嫂 / 保姆','混合安排']},
+      {k:'k5',type:'single',t:'教育方式上你更偏向？',opts:['严格规划','快乐成长','宽松但有底线','顺其自然']},
+      {k:'k6',type:'text',t:'你最希望孩子成为什么样的人？'}
+    ]},
+    {id:'roles',name:'家庭分工',qs:[
+      {k:'r1',type:'scale',t:'家务应在两人之间平均分担。',lo:'不必平均',hi:'必须平均'},
+      {k:'r2',type:'scale',t:'“男主外女主内”的模式我比较认同。',lo:'不认同',hi:'非常认同'},
+      {k:'r3',type:'single',t:'当一方工作更忙时，家务应如何安排？',opts:['另一方多承担','请人帮忙','按能力协商','严格平均']},
+      {k:'r4',type:'text',t:'你最愿意承担的家务 / 家庭责任是？'}
+    ]},
+    {id:'space',name:'个人空间',qs:[
+      {k:'s1',type:'scale',t:'我需要较多独处时间。',lo:'不太需要',hi:'非常需要'},
+      {k:'s2',type:'scale',t:'伴侣有异性朋友，我完全可以接受。',lo:'不能接受',hi:'完全可以'},
+      {k:'s3',type:'scale',t:'我认为恋人之间应共享手机与社交账号密码。',lo:'不应该',hi:'应该'},
+      {k:'s4',type:'text',t:'在亲密关系中，你的底线是什么？'}
+    ]},
+    {id:'lifestyle',name:'生活方式',qs:[
+      {k:'y1',type:'scale',t:'我与对方的生活作息高度一致。',lo:'差异很大',hi:'高度一致'},
+      {k:'y2',type:'scale',t:'我每年愿意为旅行 / 兴趣投入较多时间和金钱。',lo:'不愿意',hi:'非常愿意'},
+      {k:'y3',type:'single',t:'周末理想安排是？',opts:['出门社交','在家休息','短途旅行','学习 / 提升']},
+      {k:'y4',type:'text',t:'描述你理想中的周末或假期。'}
+    ]},
+    {id:'future',name:'长期规划',qs:[
+      {k:'u1',type:'scale',t:'我们已经认真讨论过未来 3–5 年的规划。',lo:'完全没有',hi:'非常充分'},
+      {k:'u2',type:'scale',t:'我愿意为对方迁居到另一个城市。',lo:'不愿意',hi:'非常愿意'},
+      {k:'u3',type:'single',t:'未来定居地点，你更倾向？',opts:['现在城市','对方城市','老家','一线 / 新一线城市']},
+      {k:'u4',type:'text',t:'未来 5 年，你最想和伴侣一起完成什么？'}
+    ]},
+    {id:'health',name:'健康与风险',qs:[
+      {k:'h1',type:'scale',t:'我愿意为伴侣调整不良生活习惯。',lo:'不愿意',hi:'非常愿意'},
+      {k:'h2',type:'scale',t:'面对重大疾病或经济危机，我会坚定陪伴对方。',lo:'不确定',hi:'一定'},
+      {k:'h3',type:'single',t:'若婚后出现严重矛盾，你更倾向于？',opts:['积极咨询与修复','冷静分居一段时间','接受婚姻咨询','考虑离婚']},
+      {k:'h4',type:'text',t:'你对婚姻最大的担忧是什么？'}
+    ]},
+    {id:'ethics',name:'忠诚与信任',qs:[
+      {k:'e1',type:'scale',t:'忠诚是婚姻中不可妥协的底线。',lo:'不是',hi:'绝对是'},
+      {k:'e2',type:'scale',t:'我能接受伴侣保留不被查看的个人隐私。',lo:'不能',hi:'完全可以'},
+      {k:'e3',type:'single',t:'若发现对方隐瞒重大事情，你会？',opts:['立即摊牌','先了解原因','寻求咨询','视情况而定']},
+      {k:'e4',type:'text',t:'你认为信任最难的地方是什么？'}
+    ]}
+  ];
+  var ALL=[];TOPICS.forEach(function(tp){tp.qs.forEach(function(q){q.topic=tp.id;q.topicName=tp.name;ALL.push(q)})});
+  var state=null,activeRole='A',current=0,draft={},currentSetupMode='dual';
+  var $=function(id){return document.getElementById(id)};
+  function show(id){['home','setup','lobby','quiz','report'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)});window.scrollTo({top:0,behavior:'smooth'})}
+  function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1800)}
+  function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+  function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.answers){if(!s.selfRole)s.selfRole='A';return s}}catch(e){}return null}
+  function uid(){return Math.random().toString(36).slice(2,10)}
+  function nameOf(role){return state&&state.people[role]&&state.people[role].name||('参与者'+role)}
+  function answeredCount(role){var n=0;ALL.forEach(function(q){if(state.answers[role]&&state.answers[role][q.k]!==undefined)n++});return n}
+  function complete(role){return answeredCount(role)===ALL.length}
+  function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function b64e(str){
+    var bytes=new TextEncoder().encode(str),bin='';
+    for(var i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+    return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+  }
+  function b64d(str){
+    var x=str.replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';
+    var bin=atob(x),bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes)
+  }
+  function makeLink(prefix,payload){var p=new URL(location.href);p.hash='';p.hash=prefix+'='+b64e(JSON.stringify(payload));return p.toString()}
+
+  function initSetup(){
+    currentSetupMode='dual';
+    Array.prototype.forEach.call($('modeList').children,function(b){b.classList.toggle('on',b.dataset.mode==='dual')});
+    $('nameBWrap').classList.remove('hidden');$('stepPill').textContent='1 / 3';
+    $('setupStep1').classList.remove('hidden');$('setupStep2').classList.add('hidden');$('setupStep3').classList.add('hidden');show('setup')
+  }
+  function createSpace(){
+    var na=$('nameA').value.trim()||'参与者A',nb=$('nameB').value.trim()||'参与者B';
+    var title=$('titleInput').value.trim()||(na+' & '+nb+' 的核心观测评');
+    state={id:uid(),title:title,stage:$('stage').value,mode:currentSetupMode,created:Date.now(),selfRole:'A',people:{A:{name:na},B:{name:nb}},answers:{A:{},B:{}},discussions:{}};
+    if(state.mode==='solo')state.people.B={name:'（单人模式）'};
+    save();goHomeByLink();renderLobby();show('lobby');toast('测评空间已创建')
+  }
+  function goHomeByLink(){
+    var p=new URL(location.href);p.hash='';
+    try{history.replaceState(null,'',p.toString())}catch(e){location.hash=''}
+  }
+  function confirmReplace(id){return !state||state.id===id||confirm('当前手机已有另一份测评，是否用链接中的测评替换？')}
+  function handleInvite(data){
+    if(!data||!data.a||!data.b)return;
+    if(!confirmReplace(data.i))return;
+    var from=data.from==='B'?'B':'A';
+    if(!state||state.id!==data.i){
+      state={id:data.i||uid(),title:data.t||'我们的核心观测评',stage:data.g||'恋爱中',mode:data.m||'dual',created:Date.now(),selfRole:from==='A'?'B':'A',people:{A:{name:data.a},B:{name:data.b}},answers:{A:{},B:{}},discussions:{}};
+    }else{
+      state.title=data.t||state.title;state.stage=data.g||state.stage;state.mode=data.m||state.mode;
+      state.people={A:{name:data.a},B:{name:data.b}};state.selfRole=from==='A'?'B':'A';
+    }
+    save();goHomeByLink();renderLobby();show('lobby');toast('已进入测评，当前身份：'+nameOf(state.selfRole))
+  }
+  function handleAnswer(data){
+    if(!data||!data.i)return;
+    if(!confirmReplace(data.i))return;
+    if(!state||state.id!==data.i){
+      state={id:data.i,title:data.t||'我们的核心观测评',stage:data.g||'恋爱中',mode:data.m||'dual',created:Date.now(),selfRole:data.r==='A'?'B':'A',people:{A:{name:data.an||'参与者A'},B:{name:data.bn||'参与者B'}},answers:{A:{},B:{}},discussions:{}};
+    }
+    var role=data.r==='A'?'A':(data.r==='B'?'B':null);
+    if(role){
+      state.answers[role]=Object.assign({},state.answers[role]||{},data.a||{});
+      toast('已合并「'+nameOf(role)+'」的答案，可查看报告')
+    }
+    if(data.d)state.discussions=Object.assign({},state.discussions||{},data.d);
+    if(data.t)state.title=data.t;if(data.g)state.stage=data.g;if(data.m)state.mode=data.m;
+    if(data.an)state.people.A.name=data.an;if(data.bn)state.people.B.name=data.bn;
+    save();goHomeByLink();renderLobby();show('lobby')
+  }
+  function hashToState(){
+    var h=location.hash||'';
+    try{
+      if(h.indexOf('#inv=')===0)handleInvite(JSON.parse(b64d(h.slice(5))));
+      else if(h.indexOf('#ans=')===0)handleAnswer(JSON.parse(b64d(h.slice(5))));
+    }catch(e){toast('链接内容无法识别，请检查是否完整复制')}
+  }
+  function shareInviteLink(){
+    return makeLink('inv',{i:state.id,t:state.title,g:state.stage,m:state.mode,a:nameOf('A'),b:nameOf('B'),from:state.selfRole||'A'})
+  }
+  function shareAnswerLink(){
+    var role=state.selfRole||'A';
+    if(!answeredCount(role)){toast('请先作答并保存一些答案');return ''}
+    return makeLink('ans',{i:state.id,t:state.title,g:state.stage,m:state.mode,r:role,n:nameOf(role),an:nameOf('A'),bn:nameOf('B'),a:state.answers[role]||{},d:state.discussions||{}})
+  }
+
+  function renderLobby(){
+    var self=state.selfRole||'A';
+    $('lobbyTitle').textContent=state.title;$('lobbyStage').textContent=state.stage;
+    var html='';['A','B'].forEach(function(r){
+      html+='<div class="persona"><div class="avatar '+(r==='B'?'b':'')+'">'+(r==='B'?'B':'A')+'</div><div><b>'+esc(nameOf(r))+(r===self?' <span class="chip">我</span>':'')+'</b><div class="smalltxt">'+(r==='A'?'创建者':'另一方')+'</div></div></div>'
+    });$('personas').innerHTML=html;
+    var rows='';['A','B'].forEach(function(r){var n=answeredCount(r);rows+='<div class="status"><span>'+esc(nameOf(r))+(r===self?'（我）':'')+'</span><span class="'+(n===ALL.length?'done':'wait')+'">'+(n===ALL.length?'已完成':n+' / '+ALL.length+' 题')+'</span></div>'});
+    $('statusRows').innerHTML=rows;
+    $('lobbyProgress').style.width=Math.round((answeredCount('A')+answeredCount('B'))/(ALL.length*(state.mode==='dual'?2:1))*100)+'%';
+    $('lobbyNotice').textContent=state.mode==='solo'?'单人模式：报告仅呈现你的答案与自我 SWOT。':'流程：创建者复制“邀请链接”给对方 → 对方在自己手机上作答 → 两人各自复制“答案链接”发给对方 → 任一方打开后即可查看合并报告。答案链接包含回答内容，请只发给伴侣。';
+    $('startSelf').textContent=(state.answers[self]&&Object.keys(state.answers[self]).length?'继续作答':'开始答题')+'（'+nameOf(self)+'）';
+    $('switchRole').classList.toggle('hidden',state.mode==='solo');
+    $('switchRole').textContent='切换作答身份（当前：'+nameOf(self)+'）';
+    $('copyLink').textContent=state.mode==='solo'?'单人模式':'复制邀请链接';
+  }
+
+  function startQuiz(role){
+    activeRole=role||state.selfRole||'A';
+    draft=JSON.parse(JSON.stringify(state.answers[activeRole]||{}));
+    current=0;while(current<ALL.length&&draft[ALL[current].k]!==undefined)current++;
+    if(current>=ALL.length)current=0;
+    $('quizWho').textContent=nameOf(activeRole)+' · 作答';
+    buildTabs();renderQuestion();show('quiz')
+  }
+  function buildTabs(){var h='';TOPICS.forEach(function(tp){var done=tp.qs.filter(function(q){return draft[q.k]!==undefined}).length;h+='<button class="tab '+(tp.id===ALL[current].topic?'on':'')+'" data-topic="'+tp.id+'">'+tp.name+' '+done+'/'+tp.qs.length+'</button>'});$('topicTabs').innerHTML=h;Array.prototype.forEach.call($('topicTabs').children,function(b){b.onclick=function(){var idx=ALL.findIndex(function(q){return q.topic===b.dataset.topic});if(idx>=0){current=idx;renderQuestion()}}})}
+  function renderQuestion(){
+    var q=ALL[current];$('qTopic').textContent=q.topicName;$('qCount').textContent=(current+1)+' / '+ALL.length;$('qText').textContent=q.t;
+    var v=draft[q.k],h='';
+    if(q.type==='scale'){
+      h='<div class="scale">';for(var i=1;i<=5;i++)h+='<button data-v="'+i+'" class="'+(v===i?'on':'')+'">'+i+'</button>';h+='</div><div class="ends"><span>'+q.lo+'</span><span>'+q.hi+'</span></div>'
+    }else if(q.type==='single'){
+      h='<div class="single">';q.opts.forEach(function(o,i){h+='<button class="opt '+(v===i?'on':'')+'" data-v="'+i+'">'+esc(o)+'</button>'});h+='</div>'
+    }else{
+      h='<textarea id="textAnswer" placeholder="写下你的真实想法，哪怕只有一句话…">'+esc(v||'')+'</textarea>'
+    }
+    $('qBody').innerHTML=h;
+    Array.prototype.forEach.call($('qBody').querySelectorAll('[data-v]'),function(b){b.onclick=function(){draft[q.k]=Number(b.dataset.v);saveDraft();renderQuestion()}});
+    var ta=$('textAnswer');if(ta)ta.oninput=function(){draft[q.k]=ta.value.trim();saveDraft()};
+    $('prevBtn').disabled=current===0;$('nextBtn').textContent=current===ALL.length-1?'完成并查看':'下一题';
+    $('quizProgress').style.width=Math.round(Object.keys(draft).length/ALL.length*100)+'%';buildTabs();
+  }
+  function saveDraft(){state.answers[activeRole]=draft;save()}
+  function nextQuestion(){
+    if(current<ALL.length-1){current++;renderQuestion();return}
+    state.answers[activeRole]=draft;save();
+    if(state.mode==='solo'||complete('A')&&complete('B')){renderReport();show('report')}
+    else{renderLobby();show('lobby');toast('已保存，可把链接发给对方继续')}
+  }
+
+  function scoreOf(q,v){
+    if(v===undefined||v===null||v==='')return null;
+    if(q.type==='scale')return v;
+    if(q.type==='single')return (v+1)*2;
+    return null;
+  }
+  function display(q,v){
+    if(v===undefined||v===null||v==='')return '未作答';
+    if(q.type==='scale')return String(v)+' 分';
+    if(q.type==='single')return q.opts[v]||'未作答';
+    return esc(v)
+  }
+  function topicStats(tp,role){
+    var ds=[];tp.qs.forEach(function(q){var s=scoreOf(q,state.answers[role]&&state.answers[role][q.k]);if(s!==null)ds.push(Math.abs(s-((q.type==='scale')?3:6)))});
+    return ds.length?ds.reduce(function(a,b){return a+b},0)/ds.length:null
+  }
+  function renderReport(){
+    $('reportStage').textContent=state.stage;$('reportTitle').textContent=state.title;
+    var a=answeredCount('A'),b=answeredCount('B');
+    $('reportMeta').textContent=nameOf('A')+' 已答 '+a+' 题'+(state.mode==='dual'?' · '+nameOf('B')+' 已答 '+b+' 题':'')+' · 报告随答案实时更新';
+    if(state.mode==='dual'&&b>0){
+      var aligned=0,big=0,compared=0;
+      TOPICS.forEach(function(tp){tp.qs.forEach(function(q){var sa=scoreOf(q,state.answers.A&&state.answers.A[q.k]),sb=scoreOf(q,state.answers.B&&state.answers.B[q.k]);if(sa!==null&&sb!==null){compared++;var d=Math.abs(sa-sb);if(d<=1)aligned++;if(d>=4)big++}})});
+      var rate=compared?Math.round(aligned/compared*100):0;
+      $('swS').textContent='双方已就 '+aligned+' 道可比题目给出接近答案（一致率 '+rate+'%），可优先肯定这些共同点。';
+      $('swW').textContent=big?big+' 道题存在较大距离，尤其是育儿、金钱与父母边界等议题，宜逐项讨论。':'目前没有发现明显高分歧答案，可继续深入文字题的细节。';
+      $('swO').textContent='把差异转化成具体约定：谁负责什么、何时复盘、遇到冲突如何求助。';
+      $('swT').textContent='若回避高分歧议题或仅凭“爱”假设一致，婚后容易在金钱、育儿和父母边界上反复争执。';
+    }else{
+      $('swS').textContent='你已完成 '+a+' 道题，清楚自己的偏好就是协商的起点。';
+      $('swW').textContent='文字题中的担心和底线，往往是最需要向对方说明的部分。';
+      $('swO').textContent='把答案整理成“我的三个必须 / 三个可以商量”，邀请对方也这样做。';
+      $('swT').textContent='单方面猜测对方想法容易产生误会，建议在完成后邀请对方作答。';
+    }
+    var hh='<div class="h">议题</div><div class="h">A</div><div class="h">'+(state.mode==='dual'?'B':'匹配')+'</div><div class="h">状态</div>';
+    TOPICS.forEach(function(tp){
+      var sa=topicStats(tp,'A'),sb=state.mode==='dual'?topicStats(tp,'B'):null;
+      var diff=(sa!==null&&sb!==null)?Math.abs(sa-sb):null;
+      var cls=diff===null?'':(diff<=1.5?'#d1fae5':diff<=3?'#fef3c7':'#fecaca');
+      var txt=diff===null?'待完成':(diff<=1.5?'较一致':diff<=3?'需讨论':'高分歧');
+      function shade(x){if(x===null)return '#f3f4f6';return x<=1.5?'#d1fae5':x<=3?'#fef3c7':'#fecaca'}
+      hh+='<div class="lbl">'+tp.name+'</div><div class="cell" style="background:'+shade(sa)+'">'+(sa===null?'—':sa.toFixed(1))+'</div><div class="cell" style="background:'+(state.mode==='dual'?shade(sb):'#ede9fe')+'">'+(state.mode==='dual'?(sb===null?'—':sb.toFixed(1)):'—')+'</div><div class="cell" style="background:'+cls+'">'+txt+'</div>'
+    });$('heat').innerHTML=hh;
+
+    var h='';TOPICS.forEach(function(tp){
+      h+='<div class="topic"><h4>'+tp.name+'</h4>';
+      tp.qs.forEach(function(q){var va=state.answers.A&&state.answers.A[q.k],vb=state.mode==='dual'?(state.answers.B&&state.answers.B[q.k]):undefined;
+        if(va===undefined&&vb===undefined)return;
+        h+='<div class="compare"><div class="q">'+esc(q.t)+'</div><div class="pair"><div class="val"><b>'+esc(nameOf('A'))+'：</b>'+display(q,va)+'</div>'+(state.mode==='dual'?'<div class="val b"><b>'+esc(nameOf('B'))+'：</b>'+display(q,vb)+'</div>':'')+'</div>';
+        var sa=scoreOf(q,va),sb=scoreOf(q,vb);if(sa!==null&&sb!==null){var d=Math.abs(sa-sb);h+='<div class="gap '+(d>=4?'high':'')+'">'+(d<=1?'高度一致':d<=3?'存在一定差异，需要讨论':'明显分歧，建议优先沟通')+'（距离 '+d+'）</div>'}
+        h+='</div>'
+      });
+      var key=tp.id,hist=state.discussions[key]||'';
+      h+='<div class="discuss"><label>我们的约定 / 讨论记录（自动保存）</label><textarea data-disc="'+key+'" placeholder="例如：我们决定每周留一个固定沟通时间；育儿以夫妻亲自带为主…">'+esc(hist)+'</textarea></div></div>'
+    });$('topicsReport').innerHTML=h;
+    Array.prototype.forEach.call($('topicsReport').querySelectorAll('[data-disc]'),function(t){t.oninput=function(){state.discussions[t.dataset.disc]=t.value;save()}})
+  }
+  function buildOutline(){
+    var lines=[state.title,'参与人：'+nameOf('A')+(state.mode==='dual'?' / '+nameOf('B'):''),'生成时间：'+new Date().toLocaleString('zh-CN'),''];
+    TOPICS.forEach(function(tp){
+      var priority=[];tp.qs.forEach(function(q){var sa=scoreOf(q,state.answers.A&&state.answers.A[q.k]),sb=scoreOf(q,state.answers.B&&state.answers.B[q.k]);if(sa!==null&&sb!==null&&Math.abs(sa-sb)>=4)priority.push(q.t)});
+      if(priority.length){lines.push('【'+tp.name+'】优先讨论：');priority.forEach(function(x){lines.push('· '+x)});lines.push('约定：'+(state.discussions[tp.id]||'（待填写）'));lines.push('')}
+    });
+    lines.push('讨论方法：每人 2 分钟说明原因，另一人先复述再回应；先就 3 个共同点达成肯定，再逐个处理高分歧议题。');
+    return lines.join('\n')
+  }
+  function copyText(text,msg){
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){toast(msg)},function(){fallback()})}
+    else fallback();
+    function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('复制失败，请手动复制')}document.body.removeChild(ta)}
+  }
+
+  $('howBtn').onclick=initSetup;
+  $('modeList').onclick=function(e){var b=e.target.closest('[data-mode]');if(!b)return;currentSetupMode=b.dataset.mode;Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});$('nameBWrap').classList.toggle('hidden',currentSetupMode==='solo')};
+  $('setupNext1').onclick=function(){$('stepPill').textContent='2 / 3';$('setupStep1').classList.add('hidden');$('setupStep2').classList.remove('hidden')};
+  $('setupBack2').onclick=function(){$('stepPill').textContent='1 / 3';$('setupStep1').classList.remove('hidden');$('setupStep2').classList.add('hidden')};
+  $('setupNext2').onclick=function(){$('stepPill').textContent='3 / 3';$('setupStep2').classList.add('hidden');$('setupStep3').classList.remove('hidden');if(!$('titleInput').value)$('titleInput').value=($('nameA').value.trim()||'我们')+' & '+($('nameB').value.trim()||'彼此')+' 的核心观测评'};
+  $('createBtn').onclick=createSpace;
+  $('startSelf').onclick=function(){startQuiz(state.selfRole||'A')};
+  $('copyLink').onclick=function(){if(state.mode==='solo'){toast('单人模式无需分享');return}copyText(shareInviteLink(),'邀请链接已复制，发给对方吧')};
+  $('copyAnswer').onclick=function(){var link=shareAnswerLink();if(link)copyText(link,'答案链接已复制，发给对方合并')};
+  $('switchRole').onclick=function(){
+    if(state.mode==='solo'){toast('单人模式无需切换');return}
+    state.selfRole=(state.selfRole||'A')==='A'?'B':'A';save();renderLobby();toast('当前作答身份：'+nameOf(state.selfRole))
+  };
+  $('quitQuiz').onclick=function(){state.answers[activeRole]=draft;save();renderLobby();show('lobby')};
+  $('prevBtn').onclick=function(){if(current>0){current--;renderQuestion()}};
+  $('nextBtn').onclick=nextQuestion;
+  $('openReport').onclick=function(){renderReport();show('report')};
+  $('resetBtn').onclick=function(){if(confirm('确定清空这份测评并重新开始？此操作不可恢复。')){localStorage.removeItem(KEY);state=null;location.reload()}};
+  $('copyReport').onclick=function(){copyText(buildOutline(),'讨论提纲已复制')};
+  $('printBtn').onclick=function(){window.print()};
+
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('quiz').classList.contains('hidden'))$('quitQuiz').click()});
+  window.addEventListener('hashchange',hashToState);
+  var saved=load();if(saved){state=saved;renderLobby();show('lobby')}else show('home');hashToState();
+})();
+</script>
+</body>
+</html>
