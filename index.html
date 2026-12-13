@@ -426,7 +426,23 @@
     $('quizWho').textContent=nameOf(activeRole)+' · 作答';
     buildTabs();renderQuestion();show('quiz')
   }
-  function buildTabs(){var h='';TOPICS.forEach(function(tp){var done=tp.qs.filter(function(q){return draft[q.k]!==undefined}).length;h+='<button class="tab '+(tp.id===ALL[current].topic?'on':'')+'" data-topic="'+tp.id+'">'+tp.name+' '+done+'/'+tp.qs.length+'</button>'});$('topicTabs').innerHTML=h;Array.prototype.forEach.call($('topicTabs').children,function(b){b.onclick=function(){var idx=ALL.findIndex(function(q){return q.topic===b.dataset.topic});if(idx>=0){current=idx;renderQuestion()}}})}
+  function buildTabs(){
+    var h='';
+    TOPICS.forEach(function(tp){
+      var done=tp.qs.filter(function(q){return draft[q.k]!==undefined}).length;
+      h+='<button class="tab '+(tp.id===ALL[current].topic?'on':'')+'" data-topic="'+tp.id+'">'+tp.name+' '+done+'/'+tp.qs.length+'</button>'
+    });
+    var box=$('topicTabs');
+    box.innerHTML=h;
+    Array.prototype.forEach.call(box.children,function(b){
+      b.onclick=function(){var idx=ALL.findIndex(function(q){return q.topic===b.dataset.topic});if(idx>=0){current=idx;renderQuestion()}}
+    });
+    var active=box.querySelector('.tab.on');
+    if(active){
+      var br=box.getBoundingClientRect(),ar=active.getBoundingClientRect();
+      box.scrollLeft+=ar.left-br.left-(box.clientWidth-ar.width)/2;
+    }
+  }
   function renderQuestion(){
     var q=ALL[current];$('qTopic').textContent=q.topicName;$('qCount').textContent=(current+1)+' / '+ALL.length;$('qText').textContent=q.t;
     var v=draft[q.k]||'';
