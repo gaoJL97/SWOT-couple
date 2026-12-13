@@ -115,11 +115,11 @@
       <span class="pill">婚恋核心观 SWOT</span>
     </div>
     <h1>把“能不能走到最后”，<br/>变成可以聊清楚的问题。</h1>
-    <p class="sub">围绕婚姻观、价值观、育儿观等 12 个核心议题、52 道开放题，两个人分别写出真实想法，通过链接交换答案后逐题对照，一起完成 SWOT 讨论。适合认真交往、准备订婚或婚前沟通的情侣。</p>
+    <p class="sub">围绕婚姻观、价值观、育儿观、亲密关系等 13 个核心议题、65 道开放题，两个人分别写出真实想法，通过链接交换答案后逐题对照，一起完成 SWOT 讨论。适合认真交往、准备订婚或婚前沟通的情侣。</p>
     <div class="stats">
-      <div class="stat"><b>12</b><span>核心议题</span></div>
-      <div class="stat"><b>52</b><span>题目总数</span></div>
-      <div class="stat"><b>25<span style="font-size:12px">分钟</span></b><span>预计用时</span></div>
+      <div class="stat"><b>13</b><span>核心议题</span></div>
+      <div class="stat"><b>65</b><span>题目总数</span></div>
+      <div class="stat"><b>40<span style="font-size:12px">分钟</span></b><span>预计用时</span></div>
       <div class="stat"><b>2</b><span>人协作</span></div>
       <div class="stat"><b>∞</b><span>讨论次数</span></div>
     </div>
@@ -185,7 +185,7 @@
     <div class="top"><div class="brand"><span class="dot"></span><span id="quizWho">作答</span></div><button class="btn ghost small" id="quitQuiz">退出</button></div>
     <div class="tabs" id="topicTabs"></div>
     <div class="progress"><i id="quizProgress"></i></div>
-    <div class="qhead"><span class="chip" id="qTopic">议题</span><span class="smalltxt" id="qCount">1 / 52</span></div>
+    <div class="qhead"><span class="chip" id="qTopic">议题</span><span class="smalltxt" id="qCount">1 / 65</span></div>
     <div class="qtitle" id="qText"></div>
     <div id="qBody"></div>
     <div class="qnav">
@@ -260,7 +260,11 @@
       {k:'k3',type:'text',t:'你对孩子学业的期待是什么？如果孩子成绩普通，你会怎么想？'},
       {k:'k4',type:'text',t:'你希望在什么环境中养育孩子？夫妻、老人、保姆各自的角色是什么？'},
       {k:'k5',type:'text',t:'你倾向怎样的教育方式？请说出一条原则和一条不能接受的红线。'},
-      {k:'k6',type:'text',t:'你最希望孩子成为什么样的人？为什么？'}
+      {k:'k6',type:'text',t:'你最希望孩子成为什么样的人？为什么？'},
+      {k:'k7',type:'text',t:'当孩子犯错时，你认同怎样的管教方式？哪些惩罚是你不能接受的？'},
+      {k:'k8',type:'text',t:'你对孩子使用手机、游戏和社交媒体的时间有什么期待？规则怎么定？'},
+      {k:'k9',type:'text',t:'你希望怎样培养孩子的诚实、责任感和抗挫力？请举一个具体做法。'},
+      {k:'k10',type:'text',t:'如果孩子的兴趣、专业或人生规划与你的期待不同，你会怎么回应？'}
     ]},
     {id:'roles',name:'家庭分工',qs:[
       {k:'r1',type:'text',t:'你心里理想的家务分工是什么？最不愿意做和最能接受的事分别是什么？'},
@@ -284,7 +288,9 @@
       {k:'u1',type:'text',t:'你对未来三到五年有什么具体设想？工作、城市、家庭节奏分别是什么？'},
       {k:'u2',type:'text',t:'如果对方获得异地发展机会，你会怎么考虑？你的条件是什么？'},
       {k:'u3',type:'text',t:'你希望未来定居在哪里？最看重这个城市的什么？'},
-      {k:'u4',type:'text',t:'未来五年，你最想和伴侣一起完成什么？为什么是这件事？'}
+      {k:'u4',type:'text',t:'未来五年，你最想和伴侣一起完成什么？为什么是这件事？'},
+      {k:'u5',type:'text',t:'如果我们结婚后，我有机会去省公司发展，需要长期在西安工作，你能否接受？你希望我们的相处模式是什么样？'},
+      {k:'u6',type:'text',t:'如果铜川有房、西安也有房，你更希望以哪边为主？两地居住、通勤和照顾父母怎么安排？'}
     ]},
     {id:'health',name:'健康与风险',qs:[
       {k:'h1',type:'text',t:'你有哪些生活习惯希望为对方调整？哪些习惯不希望被要求改变？'},
@@ -297,6 +303,15 @@
       {k:'e2',type:'text',t:'你认为伴侣之间应该保留多少个人隐私？为什么？'},
       {k:'e3',type:'text',t:'如果发现对方隐瞒一件重要的事，你希望先了解什么？怎样才算真正修复？'},
       {k:'e4',type:'text',t:'对你来说，信任最难的地方是什么？对方做什么会让你更安心？'}
+    ]},
+    {id:'intimacy',name:'亲密与性',qs:[
+      {k:'x1',type:'text',t:'你怎么理解亲密关系里的“性”？它在你心里的位置是什么？'},
+      {k:'x2',type:'text',t:'你怎么看待婚前或婚后的亲密关系？哪些边界和节奏是你希望被尊重的？'},
+      {k:'x3',type:'text',t:'关于亲密接触的频率和主动方式，你有什么期待？怎样表达不会让你有压力？'},
+      {k:'x4',type:'text',t:'如果一方暂时没有意愿，你希望双方如何表达拒绝并照顾彼此感受？'},
+      {k:'x5',type:'text',t:'你怎么看待避孕、生育节奏和性健康检查？哪些事你认为必须提前说清楚？'},
+      {k:'x6',type:'text',t:'你对伴侣过去的亲密经历会怎么想？你认为哪些事应该坦白，哪些属于个人隐私？'},
+      {k:'x7',type:'text',t:'当压力、身体状态或年龄变化影响亲密关系时，你希望两个人怎么沟通？'}
     ]}
   ];
   var ALL=[];TOPICS.forEach(function(tp){tp.qs.forEach(function(q){q.topic=tp.id;q.topicName=tp.name;ALL.push(q)})});
